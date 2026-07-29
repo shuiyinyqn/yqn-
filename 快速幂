@@ -1,0 +1,17 @@
+ll qmi(ll a, ll x)
+{
+    ll res = 1;
+    while (x)
+    {
+        if (x & 1) //奇为真
+            res = (res * a) % p;
+        a = (a * a) % p;
+        x >>= 1;
+    }
+    return res;
+}
+
+ll inv(ll x)
+{
+    return qmi(x, p - 2);
+}
